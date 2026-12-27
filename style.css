@@ -31,6 +31,7 @@ section[id]{scroll-margin-top:24px}
 .insegna p{font-size:clamp(1.2rem,1.1rem + .5vw,1.5rem);line-height:1.25}
 .azioni{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
 .bottone{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:800;text-decoration:none;background:var(--bianco);box-shadow:inset 0 0 0 2px var(--nero)}
+.azioni .bottone,.cucina-foto>.bottone,.fine-menu .bottone{justify-content:center;min-height:clamp(68px,5.4vw,84px);padding:0 clamp(32px,3.2vw,52px);font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem)}
 .pieno{background:var(--nero);color:var(--bianco)}
 @media (hover:hover){.bottone:hover,.testa>*:hover,.chiudi:hover{background:var(--giallo);color:var(--nero)}}
 @media (prefers-reduced-motion:no-preference){
@@ -39,16 +40,18 @@ section[id]{scroll-margin-top:24px}
   @keyframes yogurt{0%{opacity:1;stroke:var(--nero)}55%{opacity:1;stroke:#f4eee6}100%{opacity:0;stroke:#f4eee6}}
 }
 
-h2{font-size:clamp(2.5rem,1.6rem + 4.2vw,5.25rem)}
-.menu{position:relative;padding:clamp(48px,8vw,110px) var(--lato) 0}
+h2,.menu h1{font-size:clamp(2.5rem,1.6rem + 4.2vw,5.25rem)}
+.menu{position:relative;padding:clamp(28px,4vw,56px) var(--lato) 0}
 .nota{max-width:34em;margin:16px auto 0;color:var(--grigio);text-wrap:balance}
+.nota a{color:var(--nero);font-weight:800}
+.cucina{max-width:24em;margin:20px auto 0;font-size:clamp(1.35rem,1.15rem + 1vw,2.1rem);line-height:1.25;text-wrap:balance}
 .portata{margin-top:clamp(56px,7vw,96px)}
 .portata:has(.raccolta)+.portata{margin-top:8px}
-.portata h3{font-size:clamp(1.5rem,1.3rem + .8vw,2rem)}
-.portata h3 button{display:inline-grid;justify-items:center;gap:14px;min-width:220px;padding:12px 24px 26px;border:0;background:none;font-weight:800;line-height:1.05;cursor:pointer}
-.portata h3 svg{width:120px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8}
-.portata h3 [aria-expanded=false] svg{transform:scaleY(-1)}
-@media (hover:hover){.portata h3 button:hover svg{stroke-width:4.4}}
+.portata h2{font-size:clamp(1.5rem,1.3rem + .8vw,2rem)}
+.portata h2 button{display:inline-grid;justify-items:center;gap:14px;min-width:220px;padding:12px 24px 26px;border:0;background:none;font-weight:800;line-height:1.05;cursor:pointer}
+.portata h2 svg{width:120px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8}
+.portata h2 [aria-expanded=false] svg{transform:scaleY(-1)}
+@media (hover:hover){.portata h2 button:hover svg{stroke-width:4.4}}
 .portata ul{list-style:none;padding:0}
 .piatto{display:grid;grid-template-rows:1fr}
 .piega{overflow:hidden;min-height:0;border-top:1px solid var(--linea)}
@@ -75,9 +78,21 @@ h2{font-size:clamp(2.5rem,1.6rem + 4.2vw,5.25rem)}
   .portata{transition:margin-top .6s cubic-bezier(.3,.7,.2,1)}
   .piatto{transition:grid-template-rows .6s cubic-bezier(.3,.7,.2,1)}
   .piega{transition:opacity .35s,padding .6s cubic-bezier(.3,.7,.2,1)}
-  .portata h3 svg{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
+  .portata h2 svg{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
   .apri{transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
 }
+
+.insegna-menu{display:inline-block;margin-bottom:clamp(28px,4vw,48px)}
+.insegna-menu img{width:clamp(150px,16vw,230px)}
+.piatto[id]{scroll-margin-top:24px}
+.fine-menu{padding:clamp(56px,7vw,96px) var(--lato)}
+.cucina-foto{padding:clamp(48px,8vw,110px) var(--lato) 0}
+.piatti{margin:clamp(28px,4vw,56px) 0 clamp(32px,4vw,56px);row-gap:clamp(24px,3vw,44px)}
+.piatti a{text-decoration:none}
+.coppia.piatti img{aspect-ratio:1}
+.nome-foto{display:inline-block;margin-top:12px;padding:0 .18em;font-weight:800;font-size:clamp(1.2rem,.9rem + 1.5vw,2.2rem);line-height:1.1;text-wrap:balance;background:linear-gradient(178deg,transparent 7%,var(--giallo) 9% 91%,transparent 93%) 0 62%/0 58% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (hover:hover){.piatti a:hover .nome-foto{background-size:100% 58%}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.nome-foto{transition:background-size .5s cubic-bezier(.2,.7,.2,1)}}
 
 .casa{padding:clamp(80px,11vw,160px) var(--lato) 0}
 .casa h2{max-width:15em;margin:0 auto clamp(28px,4vw,56px)}
@@ -87,9 +102,41 @@ h2{font-size:clamp(2.5rem,1.6rem + 4.2vw,5.25rem)}
 .prenota{padding:clamp(80px,11vw,160px) var(--lato) clamp(56px,7vw,96px)}
 .numero{display:block;margin:clamp(16px,2.4vw,32px) auto;font-weight:800;font-size:clamp(3.1rem,14.6vw,13.5rem);line-height:1;letter-spacing:-.015em;text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums}
 .numero span{padding:0 .1em;background:linear-gradient(178.6deg,transparent 7%,var(--giallo) 9% 91%,transparent 93%) 0 58%/100% 58% no-repeat}
-.orari{display:flex;flex-wrap:wrap;justify-content:center;gap:24px clamp(32px,6vw,88px);font-size:1.15em}
-.orari dt{font-weight:800}.orari dd{margin:0}
 .avviso{margin-top:18px;color:var(--grigio);font-size:1rem}
+.richiesta fieldset{border:0;padding:0;min-width:0}
+.richiesta legend,.campo label,.oppure{display:block;width:100%;font-weight:800;font-size:clamp(1.4rem,1.25rem + .6vw,1.8rem);line-height:1.15;text-wrap:balance}
+.richiesta small{font-weight:400;font-size:1rem;color:var(--grigio);white-space:nowrap}
+.giorni{margin-top:16px;scroll-margin-top:24px}
+.giorni legend{font-weight:400}
+.settimana,.calendario{display:grid;grid-template-columns:repeat(7,1fr);max-width:980px;margin:0 auto}
+.settimana{margin-top:28px;color:var(--grigio)}
+.calendario>*{display:grid;place-items:center;align-content:center;min-height:clamp(58px,6.4vw,92px);line-height:1}
+.calendario .no{color:#a29e98}
+.calendario span{font-size:clamp(1.5rem,1.1rem + 1.8vw,2.7rem);font-variant-numeric:lining-nums}
+.calendario small{line-height:1}
+.richiesta label:has([type=radio]){position:relative;cursor:pointer}
+.richiesta [type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.richiesta [type=radio]+span{min-width:1.7em;padding:.12em .25em;font-weight:800;background:linear-gradient(178deg,transparent 5%,var(--giallo) 7% 93%,transparent 95%) 0 50%/0 100% no-repeat}
+.richiesta [type=radio]:checked+span{background-size:100% 100%}
+@media (hover:hover){.richiesta label:hover [type=radio]:not(:checked)+span{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}}
+.richiesta [type=radio]:focus-visible+span{outline:3px solid var(--nero);outline-offset:2px;border-radius:8px}
+.pasto{margin-top:32px}
+.pasto div{display:flex;justify-content:center;gap:clamp(12px,3vw,40px);margin-top:12px}
+.pasto label{display:grid;place-items:center;min-height:72px;min-width:130px}
+.pasto label[hidden]{display:none}
+.pasto span{font-size:clamp(2rem,1.5rem + 2vw,3.2rem);line-height:1.1}
+.persone{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,28px);font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.6vw,2.6rem)}
+.persone output{min-width:5.4em;font-variant-numeric:lining-nums}
+.persone button{width:60px;height:60px;flex:none;border:2px solid var(--nero);border-radius:50%;background:var(--bianco);font-weight:800;font-size:1.9rem;line-height:1;cursor:pointer}
+.persone button:disabled{opacity:.3;cursor:default}
+.persone,.campo{margin-top:clamp(40px,4.4vw,60px)}
+.campo input{display:block;width:min(100%,760px);min-height:68px;margin:14px auto 0;padding:8px 24px;border:2px solid var(--nero);border-radius:var(--raggio);background:var(--bianco);color:var(--nero);font:inherit;font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);text-align:center;scroll-margin-top:120px}
+.campo input::placeholder{color:#6b6864;opacity:1}
+.campo input:focus{outline:3px solid var(--giallo);outline-offset:0}
+.riepilogo{max-width:26em;margin:clamp(40px,5vw,64px) auto 20px;font-weight:800;font-size:clamp(1.5rem,1.3rem + .8vw,2rem);line-height:1.2;text-wrap:balance}
+.invia{min-height:64px;padding:0 36px;border:0;font-size:1.15em;cursor:pointer}
+.oppure{margin-top:clamp(64px,8vw,110px)}
+@media (prefers-reduced-motion:no-preference){.richiesta [type=radio]+span{transition:background-size .5s cubic-bezier(.2,.7,.2,1)}}
 .dove{margin:36px 0 16px;font-weight:800;font-size:clamp(1.4rem,1.2rem + 1vw,2rem)}
 footer{padding:40px var(--lato) 48px;border-top:1px solid var(--linea)}
 footer img{width:190px;margin:0 auto 20px}
@@ -111,4 +158,4 @@ footer a{padding:10px 0}
   @keyframes cresce{from{transform:scale(.6);opacity:0}}
   @keyframes gira{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
 }
-@media (max-width:480px){:root{--raggio:20px}.azioni .bottone{padding:0 20px}.tavola{margin-top:12px}.apertura{padding-top:calc(var(--piatto)*.505 + 90px)}.orari{flex-direction:column;gap:18px}}
+@media (max-width:480px){:root{--raggio:20px}.azioni{width:min(100%,330px)}.azioni .bottone{width:100%}.tavola{margin-top:12px}.apertura{padding-top:calc(var(--piatto)*.505 + 90px)}}
